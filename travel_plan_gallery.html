@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>北京三日游行程安排</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-size: 2.2em;
+      color: #d32f2f;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.1em;
+      color: #666;
+    }
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 25px;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      font-size: 1.5em;
+      color: #1976d2;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 8px;
+    }
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      text-align: center;
+    }
+    .weather-day {
+      padding: 12px;
+      background-color: #f0f4fc;
+      border-radius: 8px;
+      font-size: 0.95em;
+    }
+    .weather-day .day {
+      font-weight: bold;
+      color: #1976d2;
+    }
+    .weather-day .temp {
+      font-size: 1.1em;
+      color: #d32f2f;
+      margin: 5px 0;
+    }
+    .weather-day .condition {
+      color: #555;
+      font-size: 0.9em;
+    }
+    .ticket-info {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .ticket-item {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 15px;
+      background-color: #e8f5e8;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+    .ticket-item strong {
+      display: block;
+      color: #2e7d32;
+      font-size: 1.1em;
+    }
+    .itinerary ol {
+      padding-left: 20px;
+      margin: 15px 0;
+    }
+    .itinerary li {
+      margin-bottom: 12px;
+    }
+    .itinerary h3 {
+      font-size: 1.2em;
+      color: #1976d2;
+    }
+    .tips {
+      font-style: italic;
+      color: #555;
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #fff8e1;
+      border-left: 4px solid #ffc107;
+      border-radius: 0 8px 8px 0;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #999;
+      font-size: 0.9em;
+    }
+    @media (max-width: 768px) {
+      .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ticket-info {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>北京三日游行程安排</h1>
+      <p class="subtitle">从武汉出发 · 下周精彩之旅</p>
+    </header>
+
+    <!-- 天气卡片 -->
+    <div class="card">
+      <h2>🌤️ 北京未来天气预报</h2>
+      <div class="weather-grid">
+        <div class="weather-day">
+          <div class="day">星期二</div>
+          <div class="date">12/23</div>
+          <div class="temp">-5℃ ~ 6℃</div>
+          <div class="condition">多云转晴</div>
+          <div class="wind">西北风转东北风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期三</div>
+          <div class="date">12/24</div>
+          <div class="temp">-6℃ ~ 5℃</div>
+          <div class="condition">晴</div>
+          <div class="wind">西北风转北风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期四</div>
+          <div class="date">12/25</div>
+          <div class="temp">-8℃ ~ 2℃</div>
+          <div class="condition">晴</div>
+          <div class="wind">南风转西南风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期五</div>
+          <div class="date">12/26</div>
+          <div class="temp">-7℃ ~ 0℃</div>
+          <div class="condition">多云</div>
+          <div class="wind">北风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期六</div>
+          <div class="date">12/27</div>
+          <div class="temp">-6℃ ~ 5℃</div>
+          <div class="condition">晴</div>
+          <div class="wind">西南风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期日</div>
+          <div class="date">12/28</div>
+          <div class="temp">-5℃ ~ 3℃</div>
+          <div class="condition">晴</div>
+          <div class="wind">北风 &lt;3级</div>
+        </div>
+        <div class="weather-day">
+          <div class="day">星期一</div>
+          <div class="date">12/29</div>
+          <div class="temp">-4℃ ~ 5℃</div>
+          <div class="condition">晴</div>
+          <div class="wind">北风 &lt;3级</div>
+        </div>
+      </div>
+      <div class="tips">
+        温馨提示：北京昼夜温差大，请携带厚外套或薄羽绒服；天气干燥，注意补水；紫外线较强，建议做好防晒。
+      </div>
+    </div>
+
+    <!-- 交通卡片 -->
+    <div class="card">
+      <h2>🚄 交通票务信息</h2>
+      <div class="ticket-info">
+        <div class="ticket-item">
+          <strong>出发地</strong>
+          武汉
+        </div>
+        <div class="ticket-item">
+          <strong>目的地</strong>
+          北京
+        </div>
+        <div class="ticket-item">
+          <strong>出发时间</strong>
+          10:00
+        </div>
+        <div class="ticket-item">
+          <strong>到达时间</strong>
+          14:00
+        </div>
+        <div class="ticket-item">
+          <strong>票价</strong>
+          ¥1392
+        </div>
+        <div class="ticket-item">
+          <strong>票号</strong>
+          TKT-66092
+        </div>
+      </div>
+      <div class="tips" style="margin-top: 15px;">
+        车票已成功预订，请提前到达车站并携带有效身份证件。祝您旅途愉快！
+      </div>
+    </div>
+
+    <!-- 行程攻略卡片 -->
+    <div class="card itinerary">
+      <h2>📅 北京三日游详细攻略</h2>
+      <ol>
+        <li>
+          <h3>第一天：天安门广场 - 故宫 - 天坛公园</h3>
+          <p>早上前往天安门广场观看庄严的升旗仪式，随后参观毛主席纪念堂（需提前预约）。接着进入故宫博物院，探索世界上规模最大、保存最完整的木结构宫殿建筑群。下午前往天坛公园，感受明清皇帝祭天祈谷的神圣氛围。</p>
+        </li>
+        <li>
+          <h3>第二天：颐和园 - 食宝街 - 圆明园</h3>
+          <p>上午游览中国现存最大的皇家园林——颐和园，漫步长廊、登佛香阁、乘船昆明湖。中午前往食宝街品尝北京特色小吃与烤鸭等地道美食。下午参观圆明园遗址公园，了解历史遗迹，并尝试著名的荷花雪糕，还可乘坐小船欣赏荷花池美景。</p>
+        </li>
+        <li>
+          <h3>第三天：八达岭长城 - 十三陵 - 鸟巢 & 水立方夜景</h3>
+          <p>清晨出发前往八达岭长城，挑战“不到长城非好汉”的壮志豪情（建议穿防滑鞋）。下午参观明十三陵，探寻古代帝王陵寝的神秘。晚上返回市区，在奥林匹克公园欣赏鸟巢与水立方的璀璨夜景，为旅程画上完美句点。</p>
+        </li>
+      </ol>
+      <div class="tips">
+        建议穿着舒适衣物和鞋子，随身携带水和零食。部分景点如故宫需提前一周预约门票，避免现场无票。
+      </div>
+    </div>
+
+    <!-- 图片画廊（原封不动插入） -->
+    <div class="card">
+      <h2>📸 精选景点图集</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <img src="http://ls.chiculture.org.hk/sites/minisite/files/styles/free_style_image_style/public/2018-08/vcg41129207305_0.jpg?itok=VGKLLTZ_" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">故宫</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Tian%27anmen_from_the_square_%2820200825114150%29.jpg" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">天安门广场</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/GreatWall_Badaling.jpg" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">八达岭长城</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/%E9%A2%90%E5%92%8C%E5%9B%AD%E4%B8%87%E5%AF%BF%E5%B1%B1%E4%BD%9B%E9%A6%99%E9%98%81.jpg" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">颐和园</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Yuanmingyuan_Ruins_of_Dashuifa_20120715.JPG" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">圆明园</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Beijing_national_stadium.jpg/1200px-Beijing_national_stadium.jpg" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+                    <p style="font-size:12px; color:#666;">鸟巢</p>
+                </div>
+                </div>
+    </div>
+
+    <footer>
+      <p>© 2025 北京旅游助手 | 数据来源：北京旅游网 & 天气服务平台</p>
+      <p>本页面仅供个人旅行参考使用</p>
+    </footer>
+  </div>
+</body>
+</html>
